@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "pricing_as_of": "2026-12-10",
+  "tiers": {
+    "cheap": {"model": "claude-haiku-5-5",  "effort": "low",    "usd_per_mtok": {"in": 0.10, "out": 0.50}},
+    "mid":   {"model": "claude-sonnet-5-6", "effort": "medium", "usd_per_mtok": {"in": 2.00, "out": 10.00}},
+    "top":   {"model": "claude-opus-5-6",   "effort": "high",   "usd_per_mtok": {"in": 4.00, "out": 20.00}}
+  },
+  "ladder": ["cheap", "mid", "top"],
+  "chief_tier": "top",
+  "fixer_tier": "top",
+
+  "policies": {
+    "price_max_age_days": 7,
+    "dy_tolerance_pp": 0.5,
+    "pe_tolerance_pct": 10,
+    "max_band_shift_pct": 15,
+    "max_fanout": 5,
+    "max_parallel": 4,
+    "transient_retries": 2,
+    "tool_retries": 1,
+    "backoff_s": 1.0,
+    "circuit_breaker": 2,
+    "max_attempts_per_task": 10,
+    "run_budget": {"max_usd": 1.00, "max_llm_calls": 80}
+  },
+
+  "routes": {
+    "extract": {
+      "mode": "code", "risk": "low", "review": ["schema", "acceptance"], "max_revisions": 1,
+      "description": "Parse index.html into a JSON snapshot: counters, valuation bands, hand-entered prices, Yahoo map. params: {}"
+    },
+    "check_prices": {
+      "mode": "code", "risk": "low", "review": ["schema", "acceptance"], "max_revisions": 1,
+      "description": "Flag prices older than the freshness limit and the signals that rest on them. params: {sector?: string, max_age_days?: int}"
+    },
+    "check_consistency": {
+      "mode": "code", "risk": "low", "review": ["schema", "acceptance"], "max_revisions": 1,
+      "description": "Deterministic data checks: band ordering, dividend yield and P/E vs price, ticker maps. params: {sector?: string}"
+    },
+    "triage": {
+      "mode": "llm", "tier": "cheap", "risk": "low", "review": ["schema", "acceptance"], "max_revisions": 2,
+      "description": "Cheap classification of check findings; decides which counters need research (spawns research and reassess tasks). params: {max_fanout?: int, sector?: string}"
+    },
+    "research": {
+      "mode": "llm", "tier": "mid", "risk": "medium", "review": ["schema", "acceptance", "llm"], "reviewer_tier": "top",
+      "tools": ["web_search"], "optional": true, "spawned": true, "max_revisions": 2,
+      "description": "Find the latest price and material news for ONE counter. Spawned by triage, never planned directly."
+    },
+    "reassess": {
+      "mode": "llm", "tier": "top", "risk": "high", "review": ["schema", "acceptance", "llm"], "reviewer_tier": "mid",
+      "human_gate": true, "optional": true, "spawned": true, "max_revisions": 2,
+      "description": "Judge whether ONE counter's valuation bands should move. Proposal only, a human approves. Spawned by triage."
+    },
+    "report": {
+      "mode": "llm", "tier": "mid", "risk": "low", "review": ["schema", "acceptance", "llm"], "reviewer_tier": "cheap", "max_revisions": 2,
+      "description": "Join node: waits for every other task, then writes the run report. Always runs, even if upstream tasks failed. Set wait_for_all=true."
+    }
+  }
+}
