@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Daily bean, nut and seed blend</title>
+<meta name="claude:search" content="A flowchart for planning a daily blended drink or powder from black soybean, red bean, almond, walnut, sunflower, pumpkin and sesame seeds. It steps through choosing ingredients, daily gram ranges shown as bars, combined limits, cooking safety and health checks, then gives sample combinations. A recipe decision tree and portion guide in dark tones.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4efe6,#14110f);--ink:light-dark(#1d1915,#f1ebe0);--soft:light-dark(#6b6157,#a99f92);--card:light-dark(#fffaf2,#211c18);--line:light-dark(#d9cfc0,#3a322b);--acc:#c8453a;--track:light-dark(#e8dfd1,#2e2722);--ok:light-dark(#2f6b3a,#7cc48a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+main{max-width:980px;margin:0 auto;padding:28px 16px 56px}
+h1{font-size:clamp(32px,6vw,48px);line-height:1.05;margin:0 0 12px;font-weight:800}
+h2{font-size:22px;margin:48px 0 6px}
+.lead{font-size:18px;margin:0 0 4px;max-width:62ch}
+.note{color:var(--soft);font-size:14px;margin:0}
+.flow{display:flex;flex-direction:column;align-items:center;margin-top:28px}
+.node{width:min(100%,640px);background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:14px 18px}
+.node h3{margin:0 0 4px;font-size:17px}
+.node p{margin:0;font-size:15px}
+.pill{border-radius:999px;text-align:center;background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
+.cook{border-left:6px solid var(--acc)}
+.arr{width:2px;height:30px;background:var(--soft);position:relative;margin-bottom:8px}
+.arr::after{content:"";position:absolute;left:-6px;bottom:-8px;border:7px solid transparent;border-top:9px solid var(--soft);border-bottom:0}
+.arr span{position:absolute;left:12px;top:4px;font-size:13px;color:var(--soft);white-space:nowrap}
+.grid{width:100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px}
+.ing{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px}
+.ing b{display:flex;align-items:center;gap:8px;font-size:16px}
+.dot{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--line);flex:none}
+.ing small{display:block;color:var(--soft);font-size:13px;margin-top:2px}
+.bar{position:relative;height:14px;background:var(--track);border-radius:7px;margin:10px 0 4px}
+.bar i{position:absolute;top:0;bottom:0;border-radius:7px}
+.bar .rng{background:color-mix(in srgb,var(--acc) 30%,transparent)}
+.bar .good{background:var(--acc)}
+.nums{display:flex;justify-content:space-between;font-size:13px;color:var(--soft)}
+.nums strong{color:var(--ink)}
+.gate{width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:center;max-width:820px}
+.hex{clip-path:polygon(7% 0,93% 0,100% 50%,93% 100%,7% 100%,0 50%);background:var(--ink);color:var(--bg);padding:16px 34px;text-align:center}
+.hex h3{margin:0;font-size:17px}
+.hex p{margin:2px 0 0;font-size:14px;opacity:.85}
+.side{border:1.5px dashed var(--acc);border-radius:14px;padding:12px 14px;font-size:15px;position:relative}
+.side em{font-style:normal;font-weight:800;color:var(--acc)}
+.side ul{margin:6px 0 0;padding-left:18px}
+.side li{margin:2px 0}
+@media(max-width:640px){.gate{grid-template-columns:1fr}.hex{padding:14px 26px}}
+.combo{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:12px}
+.combo h3{margin:0;font-size:16px}
+.stackbar{display:flex;height:26px;border-radius:7px;overflow:hidden;margin:10px 0 6px;background:var(--track)}
+.stackbar i{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--soft)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend .dot{width:11px;height:11px}
+.tot{font-size:14px;margin:4px 0 0}
+.tot b{color:var(--acc)}
+</style>
+</head>
+<body>
+<main>
+<h1>Daily bean, nut and seed blend</h1>
+<p class="lead">One serving a day: beans up to <b>100g</b>, nuts and seeds up to <b>60g</b> combined. Follow the chart top to bottom.</p>
+<p class="note">All weights are dry, before soaking or cooking. Bars run from the minimum worth having to the daily maximum; the solid part is the good daily amount.</p>
+
+<div class="flow">
+  <div class="node pill">Plan today's blend</div>
+  <div class="arr"></div>
+
+  <div class="node"><h3>Step 1 · Pick your beans (optional)</h3><p>Use one, both, or skip to step 3.</p></div>
+  <div class="arr"></div>
+  <div class="grid" id="beans"></div>
+  <div class="arr"></div>
+
+  <div class="gate">
+    <div class="hex"><h3>Beans total under 100g?</h3><p>Usually 40–60g · black soybean max 50g</p></div>
+    <div class="side"><em>No →</em> reduce the beans until the total is 100g or less (black soybean at most 50g).</div>
+  </div>
+  <div class="arr"><span>Yes</span></div>
+
+  <div class="node cook"><h3>Step 2 · Cook the beans fully</h3><p>Soak overnight in the fridge, then boil and simmer 20 minutes, or dry-roast until crunchy all the way through. Red kidney beans: boil hard at least 10 minutes first. Never blend raw beans.</p></div>
+  <div class="arr"></div>
+
+  <div class="node"><h3>Step 3 · Pick your nuts and seeds</h3><p>Raw, soaked overnight, or lightly toasted. Mix any of them.</p></div>
+  <div class="arr"></div>
+  <div class="grid" id="nuts"></div>
+  <div class="arr"></div>
+
+  <div class="gate">
+    <div class="hex"><h3>Nuts + seeds total under 60g?</h3><p>Usually 30–45g · about 170–190 kcal per 30g</p></div>
+    <div class="side"><em>No →</em> cut back. Don't add up each ingredient's maximum.</div>
+  </div>
+  <div class="arr"><span>Yes</span></div>
+
+  <div class="gate">
+    <div class="hex"><h3>Any of these health conditions?</h3><p>Check before making it a daily habit</p></div>
+    <div class="side"><em>Yes →</em> adjust:
+      <ul>
+        <li><b>Kidney stones:</b> limit almond, sesame and beans; drink plenty of water</li>
+        <li><b>Gout or high uric acid:</b> beans 40g or less</li>
+        <li><b>Thyroid medicine:</b> black soybean 30g or less, 4 hours apart from the medicine</li>
+        <li><b>Weight or blood sugar:</b> nuts and seeds about 30g total</li>
+        <li><b>Kidney disease:</b> ask your doctor first</li>
+      </ul>
+    </div>
+  </div>
+  <div class="arr"><span>No, or adjusted</span></div>
+
+  <div class="node"><h3>New to beans?</h3><p>Start at the minimum and build up over 2 weeks so your stomach adjusts.</p></div>
+  <div class="arr"></div>
+
+  <div class="node pill">Blend · 1 serving a day · rotate combinations through the week</div>
+</div>
+
+<h2>Sample combinations</h2>
+<p class="note">One serving each. Bar length is grams out of 160g (100g beans + 60g nuts and seeds).</p>
+<div id="combos"></div>
+</main>
+
+<script>
+{
+const C={soy:"#2a2230",red:"#b8322f",alm:"#c98b55",wal:"#7b5032",sun:"#d9b23a",pum:"#5f8f3e",ses:"#4a4540"};
+const beans=[
+ {k:"soy",n:"Black soybean",min:15,lo:25,hi:40,max:50,s:"2–3 tablespoons. Max set by soy isoflavones and bloating."},
+ {k:"red",n:"Red bean",min:20,lo:30,hi:50,max:80,s:"Adzuki or kidney. Max set by bloating, carbs and purines."}];
+const nuts=[
+ {k:"alm",n:"Almond",min:10,lo:20,hi:30,max:50,s:"15–23 nuts. High in oxalate and calories."},
+ {k:"wal",n:"Walnut",min:10,lo:15,hi:30,max:50,s:"4–7 whole nuts. High in calories."},
+ {k:"sun",n:"Sunflower seeds",min:10,lo:15,hi:25,max:40,s:"Shelled. High omega-6; may carry some cadmium."},
+ {k:"pum",n:"Pumpkin seeds",min:10,lo:15,hi:30,max:50,s:"Shelled. Good source of zinc and iron."},
+ {k:"ses",n:"Sesame seeds",min:5,lo:10,hi:20,max:30,s:"1–2 tablespoons. High oxalate; common allergen."}];
+const card=(d,scale)=>`<div class="ing"><b><span class="dot" style="background:${C[d.k]}"></span>${d.n}</b><small>${d.s}</small>
+<div class="bar" role="img" aria-label="${d.n}: minimum ${d.min}g, good ${d.lo} to ${d.hi}g, maximum ${d.max}g">
+<i class="rng" style="left:${d.min/scale*100}%;width:${(d.max-d.min)/scale*100}%"></i>
+<i class="good" style="left:${d.lo/scale*100}%;width:${(d.hi-d.lo)/scale*100}%"></i></div>
+<div class="nums"><span>min ${d.min}g</span><strong>good ${d.lo}–${d.hi}g</strong><span>max ${d.max}g</span></div></div>`;
+document.getElementById("beans").innerHTML=beans.map(d=>card(d,80)).join("");
+document.getElementById("nuts").innerHTML=nuts.map(d=>card(d,50)).join("");
+const names=Object.fromEntries([...beans,...nuts].map(d=>[d.k,d.n]));
+const combos=[
+ {t:"A · Black soybean + almond milk",p:[["soy",30],["alm",10],["ses",10]]},
+ {t:"B · Red bean + black soybean drink",p:[["soy",20],["red",25],["wal",15]]},
+ {t:"C · Seed and nut powder mix",p:[["pum",10],["sun",10],["ses",10],["wal",10]]},
+ {t:"D · Lighter day",p:[["soy",25],["pum",15]]}];
+const isBean=k=>k==="soy"||k==="red";
+document.getElementById("combos").innerHTML=combos.map(c=>{
+ const b=c.p.filter(x=>isBean(x[0])).reduce((a,x)=>a+x[1],0),n=c.p.filter(x=>!isBean(x[0])).reduce((a,x)=>a+x[1],0);
+ return `<div class="combo"><h3>${c.t}</h3>
+<div class="stackbar">${c.p.map(([k,g])=>`<i style="width:${g/160*100}%;background:${C[k]}" title="${names[k]} ${g}g"></i>`).join("")}</div>
+<div class="legend">${c.p.map(([k,g])=>`<span><span class="dot" style="background:${C[k]}"></span>${names[k]} ${g}g</span>`).join("")}</div>
+<p class="tot">Beans <b>${b}g</b> of 100g · nuts and seeds <b>${n}g</b> of 60g</p></div>`}).join("");
+}
+</script>
+</body>
+</html>
