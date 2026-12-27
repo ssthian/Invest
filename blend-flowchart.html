@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Daily bean, nut and seed blend</title>
-<meta name="claude:search" content="A flowchart for planning a daily blended drink or powder from black soybean, red bean, almond, walnut, sunflower, pumpkin and sesame seeds. It steps through choosing ingredients, daily gram ranges shown as bars, combined limits, cooking safety and health checks, then gives sample combinations. A recipe decision tree and portion guide in dark tones.">
+<meta name="claude:search" content="A flowchart for planning a daily blended drink or powder from black soybean, red bean, almond, walnut, sunflower, pumpkin and sesame seeds. It steps through choosing ingredients, daily gram ranges shown as bars, combined limits, cooking safety and health checks, then gives sample combinations. It also has a table of anti-nutrients (trypsin inhibitors, lectins, phytate, oxalate, tannins, gas sugars) per ingredient, how to handle each, and steps for a heated soy milk maker. A recipe decision tree and portion guide in dark tones.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -55,6 +55,29 @@ h2{font-size:22px;margin:48px 0 6px}
 .legend .dot{width:11px;height:11px}
 .tot{font-size:14px;margin:4px 0 0}
 .tot b{color:var(--acc)}
+.scroll{overflow-x:auto;margin-top:14px;border:1.5px solid var(--line);border-radius:14px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--soft);font-weight:600}
+tr:last-child td{border-bottom:0}
+td.name{font-weight:600;background:var(--card)}
+.lv{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.h{background:var(--acc);color:#fff}.m{background:color-mix(in srgb,var(--acc) 28%,transparent)}.l{background:var(--track);color:var(--soft)}
+.steps{display:grid;gap:10px;margin-top:14px;counter-reset:s}
+.st{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px}
+.st::before{counter-increment:s;content:counter(s);width:32px;height:32px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:800}
+.st b{display:block}
+.st p{margin:2px 0 0;font-size:15px}
+.st.warn{border-color:var(--acc)}
+.meth{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin-top:14px}
+.meth div{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;font-size:15px}
+.meth b{display:block;font-size:16px}
+.meth .y{color:var(--ok);font-weight:600}
+.meth .n{color:var(--soft)}
+.answer{font-size:18px;max-width:66ch;margin:6px 0 0}
+.src{font-size:13px;color:var(--soft);margin-top:14px}
+.src a{color:inherit}
+@media(max-width:600px){table{font-size:13px}.scroll .name{position:sticky;inset-inline-start:0;width:30vw}}
 </style>
 </head>
 <body>
@@ -78,7 +101,7 @@ h2{font-size:22px;margin:48px 0 6px}
   </div>
   <div class="arr"><span>Yes</span></div>
 
-  <div class="node cook"><h3>Step 2 · Cook the beans fully</h3><p>Soak overnight in the fridge, then boil and simmer 20 minutes, or dry-roast until crunchy all the way through. Red kidney beans: boil hard at least 10 minutes first. Never blend raw beans.</p></div>
+  <div class="node cook"><h3>Step 2 · Cook the beans fully</h3><p>Soak overnight in the fridge, then boil and simmer 20 minutes, or dry-roast until crunchy all the way through. A soy milk maker's full heated cycle counts as boiling. Red kidney beans: boil hard at least 10 minutes first. Never blend raw beans.</p></div>
   <div class="arr"></div>
 
   <div class="node"><h3>Step 3 · Pick your nuts and seeds</h3><p>Raw, soaked overnight, or lightly toasted. Mix any of them.</p></div>
@@ -115,6 +138,22 @@ h2{font-size:22px;margin:48px 0 6px}
 <h2>Sample combinations</h2>
 <p class="note">One serving each. Bar length is grams out of 160g (100g beans + 60g nuts and seeds).</p>
 <div id="combos"></div>
+
+<h2>Anti-nutrients: which ingredient has what</h2>
+<p class="answer"><b>Soaking alone is not enough.</b> Soaking and throwing away the water mainly cuts the gas-causing sugars. Heating is what destroys the two harmful ones, trypsin inhibitors and lectins. Phytate and oxalate mostly stay, so you handle those with portions, food pairing and rotation.</p>
+<div class="scroll"><table>
+<thead><tr><th>Ingredient</th><th>Trypsin inhibitors</th><th>Lectins</th><th>Phytate</th><th>Oxalate</th><th>Tannins</th><th>Gas sugars</th><th>Also watch</th></tr></thead>
+<tbody id="anti"></tbody></table></div>
+<p class="note" style="margin-top:8px">Levels are relative, from published food tables and studies. Oxalate figures vary a lot between sources (raw or roasted, method used).</p>
+
+<h2>What each anti-nutrient does, and how to handle it</h2>
+<div class="meth" id="meth"></div>
+
+<h2>Using your soy milk maker (30-minute heated cycle)</h2>
+<p class="answer">The heated soy milk programme boils the milk, which is what destroys trypsin inhibitors and lectins, so it does the cooking step for you. Add these steps around it.</p>
+<div class="steps" id="machine"></div>
+
+<p class="src">Sources: <a href="https://pubmed.ncbi.nlm.nih.gov/29580532/">soaking and cooking of pulses (phytate, lectins, oxalate)</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/12489819/">soaking and discarding water (gas sugars)</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6706485">soy milk heating and trypsin inhibitors</a> · <a href="https://www.canada.ca/en/health-canada/services/food-nutrition/food-safety/chemical-contaminants/natural-toxins/lectins-legumes.html">Health Canada: lectins in dry legumes</a> · <a href="https://ohf.org/protein-oxalate/">Oxalosis &amp; Hyperoxaluria Foundation oxalate table</a> · <a href="https://courses.washington.edu/bonephys/hypercalU/oxalate.html">University of Washington oxalate table</a></p>
 </main>
 
 <script>
@@ -149,6 +188,35 @@ document.getElementById("combos").innerHTML=combos.map(c=>{
 <div class="stackbar">${c.p.map(([k,g])=>`<i style="width:${g/160*100}%;background:${C[k]}" title="${names[k]} ${g}g"></i>`).join("")}</div>
 <div class="legend">${c.p.map(([k,g])=>`<span><span class="dot" style="background:${C[k]}"></span>${names[k]} ${g}g</span>`).join("")}</div>
 <p class="tot">Beans <b>${b}g</b> of 100g · nuts and seeds <b>${n}g</b> of 60g</p></div>`}).join("");
+const L={h:"High",m:"Medium",l:"Low",o:"–"};
+const lv=x=>x==="o"?'<span class="lv l">–</span>':`<span class="lv ${x}">${L[x]}</span>`;
+const anti=[
+ ["Black soybean","h","m","h","m","m","h","Isoflavones (thyroid medicine timing). Keep the black skin: it holds the pigments."],
+ ["Red bean","m","h","h","m","m","h","Red kidney beans are highest in lectin (PHA) and must be boiled hard first."],
+ ["Almond","o","o","h","h","m","o","Highest oxalate on this list, about 38–47mg per 10g."],
+ ["Walnut","o","o","m","m","h","o","Tannins in the papery skin give the bitter taste."],
+ ["Sunflower seeds","o","o","h","l","l","o","May carry some cadmium, so keep portions moderate. May turn milk greenish: harmless."],
+ ["Pumpkin seeds","o","o","h","l","l","o","Lowest oxalate, about 1mg per 10g."],
+ ["Sesame (black, unhulled)","o","o","h","h","l","o","Oxalate sits mostly in the hull; hulled white sesame is lower."]];
+document.getElementById("anti").innerHTML=anti.map(r=>`<tr><td class="name">${r[0]}</td>${r.slice(1,7).map(lv).map(x=>`<td>${x}</td>`).join("")}<td>${r[7]}</td></tr>`).join("");
+const meth=[
+ ["Trypsin inhibitors","Block protein digestion; cause bloating and stomach upset if raw.","Boiling at 100°C for about 20 minutes (your machine's heated cycle).","Soaking alone does not remove them."],
+ ["Lectins","Cause vomiting and diarrhoea if raw or undercooked, worst in red kidney beans.","Soak, then boil hard. Kidney beans: 10 minutes at a full boil on the stove first.","Slow cookers or low heat are not enough."],
+ ["Phytate","Binds iron, zinc and calcium so you absorb less. Also acts as an antioxidant.","Eat vitamin C fruit (guava, papaya, limau) with or after the drink. Eat iron and zinc foods at other meals. Sprouting or fermenting (tempeh) cuts it most.","Soaking and boiling cut it only a little."],
+ ["Oxalate","Binds calcium; high amounts raise kidney-stone risk.","Keep almond and black sesame moderate and rotate them out. Have calcium in the same meal (dairy milk, calcium-set tofu). Drink plenty of water.","In soy milk you drink the liquid, so boiling does not remove it."],
+ ["Tannins","Reduce iron absorption; bitter taste.","Don't drink tea or coffee with the blend or iron-rich meals. Soak walnuts and discard the water.","Peeling black soybean isn't worth it: the skin holds the benefits."],
+ ["Gas sugars (raffinose, stachyose)","Cause wind and bloating.","Soak 8–12 hours, discard the soak water and rinse. This removes roughly 25–50%. Start with small portions.","Cooking after soaking adds little extra."]];
+document.getElementById("meth").innerHTML=meth.map(m=>`<div><b>${m[0]}</b>${m[1]}<p class="y" style="margin:8px 0 0">Handle: ${m[2]}</p><p class="n" style="margin:6px 0 0">${m[3]}</p></div>`).join("");
+const steps=[
+ ["Soak","Beans 8–12 hours in the fridge. Nuts and seeds overnight too, if you like.",0],
+ ["Discard the soak water and rinse","This removes much of the gas-causing sugars.",0],
+ ["Red kidney beans: boil on the stove first","Boil hard for 10 minutes in fresh water, then drain. Don't rely on the machine alone for kidney beans. Adzuki beans: cook fully as with soybeans.",1],
+ ["Load the machine","Beans, nuts and seeds with fresh water. Stay below the MAX line, because soy milk foams.",0],
+ ["Run the full heated soy milk programme","Use the 30-minute cooking cycle. Never use a raw, juice or cold-blend mode for beans.",1],
+ ["Check it is cooked","Milk should taste smooth, not raw or grassy. If it tastes beany or bitter, simmer it 5–10 more minutes on the stove.",0],
+ ["Cool fast and store","Strain if you like. Fridge in a clean bottle, use within 2–3 days.",0],
+ ["Pair it","Drink with a calcium food or vitamin C fruit; keep tea and coffee for another time.",0]];
+document.getElementById("machine").innerHTML=steps.map(s=>`<div class="st${s[2]?" warn":""}"><div><b>${s[0]}</b><p>${s[1]}</p></div></div>`).join("");
 }
 </script>
 </body>
