@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Daily bean, nut and seed blend</title>
-<meta name="claude:search" content="A flowchart for planning a daily blended drink or powder from black soybean, red bean, almond, walnut, sunflower, pumpkin and sesame seeds. It steps through choosing ingredients, daily gram ranges shown as bars, combined limits, cooking safety and health checks, then gives sample combinations. It also has a table of anti-nutrients (trypsin inhibitors, lectins, phytate, oxalate, tannins, gas sugars) per ingredient, how to handle each, steps for a heated soy milk maker, soak or blanch prep per ingredient, and add-ins such as guava or calcium that help absorption. A recipe decision tree and portion guide in dark tones.">
+<meta name="claude:search" content="A flowchart for planning a daily blended drink or powder from black soybean, red bean, almond, walnut, sunflower, pumpkin and sesame seeds. It steps through choosing ingredients, daily gram ranges shown as bars, combined limits, cooking safety and health checks, then gives sample combinations. It also has a table of anti-nutrients (trypsin inhibitors, lectins, phytate, oxalate, tannins, gas sugars) per ingredient, how to handle each, steps for a heated soy milk maker, soak or blanch prep per ingredient, add-ins such as guava or calcium that help absorption, and sweeteners such as red dates and wolfberry with cleaning steps. A recipe decision tree and portion guide in dark tones.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -162,6 +162,13 @@ td.name{font-weight:600;background:var(--card)}
 <div class="meth" id="adds"></div>
 <p class="note" style="margin-top:10px"><b>Iron or calcium, choose per drink:</b> calcium also lowers iron absorption. If your iron (ferritin) is low, use the vitamin C add-ins and skip calcium in this drink. If you've had kidney stones, use the calcium add-ins.</p>
 
+<h2>Sweeteners: red dates, wolfberry and alternatives</h2>
+<p class="answer">Use one or two per glass, in place of sugar. Dried fruit is roughly half sugar.</p>
+<div class="scroll"><table>
+<thead><tr><th>Add-in</th><th>Per glass</th><th>When to add</th><th>Note</th></tr></thead>
+<tbody id="sweet"></tbody></table></div>
+<div class="meth" id="clean"></div>
+
 <p class="src">Sources: <a href="https://pubmed.ncbi.nlm.nih.gov/29580532/">soaking and cooking of pulses (phytate, lectins, oxalate)</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/12489819/">soaking and discarding water (gas sugars)</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6706485">soy milk heating and trypsin inhibitors</a> · <a href="https://www.canada.ca/en/health-canada/services/food-nutrition/food-safety/chemical-contaminants/natural-toxins/lectins-legumes.html">Health Canada: lectins in dry legumes</a> · <a href="https://ohf.org/protein-oxalate/">Oxalosis &amp; Hyperoxaluria Foundation oxalate table</a> · <a href="https://courses.washington.edu/bonephys/hypercalU/oxalate.html">University of Washington oxalate table</a></p>
 </main>
 
@@ -233,6 +240,24 @@ const adds=[
  ["Sprouted black soybean","Less phytate","Optional: after soaking, keep the beans damp 1–2 days until tiny sprouts show, then use as usual. Sprouting cuts phytate more than soaking."],
  ["Avoid in this drink","Tea, coffee, cocoa, spinach","Tea and coffee add tannins; cocoa and spinach add a lot of oxalate. Keep them 1–2 hours apart."]];
 document.getElementById("adds").innerHTML=adds.map(m=>`<div><b>${m[0]}</b><p class="n" style="margin:2px 0 0">${m[1]}</p><p style="margin:6px 0 0">${m[2]}</p></div>`).join("");
+const sweet=[
+ ["Red dates (红枣)","2–4, pitted","After the cycle, soaked 20–30 min in warm water","Heat destroys much of their vitamin C. Always remove the seed."],
+ ["Wolfberry / goji (枸杞)","10–15g","After the cycle, soaked 5 min in warm water","Avoid on warfarin; ask your doctor if on diabetes or blood-pressure medicine."],
+ ["Black goji (黑枸杞)","5–10g","After the cycle","Turns the drink purple. Same warfarin caution."],
+ ["Kurma (dates)","1–2, pitted","Any time","Very sweet."],
+ ["Dried longan (龙眼干)","5–8 pieces","Any time","Sugary."],
+ ["Black raisins (kismis)","1 tablespoon","Any time","Rinse first."],
+ ["Dried figs","1–2","Any time","Adds calcium."],
+ ["Dried mulberry (桑葚干)","1 tablespoon","Any time","Traditional for hair; no human studies."],
+ ["Banana","½","After the cycle","Creamy, no added sugar."],
+ ["Monk fruit (罗汉果)","1 small piece","In the cycle","Almost no sugar: for diabetes or weight control."]];
+document.getElementById("sweet").innerHTML=sweet.map(r=>`<tr><td class="name">${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join("");
+const clean=[
+ ["Clean red dates","Soak 5–10 min, rub the creases, rinse. Cut open: discard any with mould or insects. Remove the seed."],
+ ["Clean wolfberry","Pick a dull orange-red, not shiny or sticky. Rinse 2–3 times, changing the water; soak 3–5 min at most."],
+ ["Store","Airtight jar in the fridge: humidity makes dried fruit go mouldy."],
+ ["Best pairing","2–3 red dates or 10g wolfberry for sweetness, plus 50–100g guava for vitamin C."]];
+document.getElementById("clean").innerHTML=clean.map(m=>`<div><b>${m[0]}</b>${m[1]}</div>`).join("");
 const steps=[
  ["Soak or hot soak the beans","Cold: 8–12 hours in the fridge. Hot: boil 2–3 minutes, then cover off the heat for 1–4 hours.",0],
  ["Discard the soak water and rinse","This removes much of the gas-causing sugars. Optional: blanch soaked black soybeans 2 minutes for a milder, less beany taste.",0],
