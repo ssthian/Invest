@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Daily bean, nut and seed blend</title>
-<meta name="claude:search" content="A flowchart for planning a daily blended drink or powder from black soybean, red bean, almond, walnut, sunflower, pumpkin and sesame seeds. It steps through choosing ingredients, daily gram ranges shown as bars, combined limits, cooking safety and health checks, then gives sample combinations. It also has a table of anti-nutrients (trypsin inhibitors, lectins, phytate, oxalate, tannins, gas sugars) per ingredient, how to handle each, and steps for a heated soy milk maker. A recipe decision tree and portion guide in dark tones.">
+<meta name="claude:search" content="A flowchart for planning a daily blended drink or powder from black soybean, red bean, almond, walnut, sunflower, pumpkin and sesame seeds. It steps through choosing ingredients, daily gram ranges shown as bars, combined limits, cooking safety and health checks, then gives sample combinations. It also has a table of anti-nutrients (trypsin inhibitors, lectins, phytate, oxalate, tannins, gas sugars) per ingredient, how to handle each, steps for a heated soy milk maker, soak or blanch prep per ingredient, and add-ins such as guava or calcium that help absorption. A recipe decision tree and portion guide in dark tones.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -153,6 +153,15 @@ td.name{font-weight:600;background:var(--card)}
 <p class="answer">The heated soy milk programme boils the milk, which is what destroys trypsin inhibitors and lectins, so it does the cooking step for you. Add these steps around it.</p>
 <div class="steps" id="machine"></div>
 
+<h2>Soak or blanch: prep for each ingredient</h2>
+<p class="answer">Blanching can replace soaking for the nuts, not for the beans. Two minutes in boiling water doesn't let dry beans absorb water, so use a cold soak or a hot soak for them. Discard the water every time.</p>
+<div class="meth" id="prep"></div>
+
+<h2>What to add so you absorb more</h2>
+<p class="answer">Phytate and tannins hold back iron and zinc; oxalate holds back calcium. Pick add-ins for what matters to you. Add fruit <b>after</b> the cycle, when the milk has cooled: heat destroys vitamin C, and acidic fruit can curdle hot soy milk.</p>
+<div class="meth" id="adds"></div>
+<p class="note" style="margin-top:10px"><b>Iron or calcium, choose per drink:</b> calcium also lowers iron absorption. If your iron (ferritin) is low, use the vitamin C add-ins and skip calcium in this drink. If you've had kidney stones, use the calcium add-ins.</p>
+
 <p class="src">Sources: <a href="https://pubmed.ncbi.nlm.nih.gov/29580532/">soaking and cooking of pulses (phytate, lectins, oxalate)</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/12489819/">soaking and discarding water (gas sugars)</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6706485">soy milk heating and trypsin inhibitors</a> · <a href="https://www.canada.ca/en/health-canada/services/food-nutrition/food-safety/chemical-contaminants/natural-toxins/lectins-legumes.html">Health Canada: lectins in dry legumes</a> · <a href="https://ohf.org/protein-oxalate/">Oxalosis &amp; Hyperoxaluria Foundation oxalate table</a> · <a href="https://courses.washington.edu/bonephys/hypercalU/oxalate.html">University of Washington oxalate table</a></p>
 </main>
 
@@ -207,9 +216,27 @@ const meth=[
  ["Tannins","Reduce iron absorption; bitter taste.","Don't drink tea or coffee with the blend or iron-rich meals. For walnuts, blanch 2 minutes in boiling water and discard the water (removes most tannins), or soak overnight and discard the brown water (removes some).","Peeling black soybean isn't worth it: the skin holds the benefits."],
  ["Gas sugars (raffinose, stachyose)","Cause wind and bloating.","Soak 8–12 hours, discard the soak water and rinse. This removes roughly 25–50%. Start with small portions.","Cooking after soaking adds little extra."]];
 document.getElementById("meth").innerHTML=meth.map(m=>`<div><b>${m[0]}</b>${m[1]}<p class="y" style="margin:8px 0 0">Handle: ${m[2]}</p><p class="n" style="margin:6px 0 0">${m[3]}</p></div>`).join("");
+const prep=[
+ ["Black soybean, red bean","Cold soak overnight, or hot soak: boil 2–3 minutes, then rest covered 1–4 hours.","A 2-minute blanch alone leaves them hard and uneven to cook."],
+ ["Black soybean (extra)","After soaking, blanch 2 minutes: switches off the enzyme behind the beany taste.","Optional, for taste only."],
+ ["Red kidney beans","Soak, then boil hard 10 minutes on the stove and drain before the machine.","A blanch or hot soak is not enough for their lectin."],
+ ["Walnut","Blanch 2 minutes, discard the water: removes most tannins and bitterness.","Better than soaking, which removes only some."],
+ ["Almond","Blanch 1–2 minutes; the skin slips off, taking its tannins.","Doesn't lower oxalate much: keep portions moderate."],
+ ["Sunflower, pumpkin, sesame","Add straight to the machine.","Low in tannin; small seeds are hard to drain."]];
+document.getElementById("prep").innerHTML=prep.map(m=>`<div><b>${m[0]}</b><p class="y" style="margin:4px 0 0">${m[1]}</p><p class="n" style="margin:6px 0 0">${m[2]}</p></div>`).join("");
+const adds=[
+ ["Guava (jambu batu)","Vitamin C, about 200mg per 100g","Helps iron absorption despite phytate and tannins. Blend 50–100g into the cooled milk and drink it straight away, or eat it alongside."],
+ ["Papaya, mango, orange, pineapple","Vitamin C","Same job as guava, milder. Blend a few chunks into the cooled milk or eat alongside."],
+ ["Limau kasturi (calamansi)","Vitamin C","Squeeze 1–2 into a glass of cooled milk just before drinking. Too much, or into hot milk, will curdle it."],
+ ["Dairy milk","Calcium","Binds oxalate in the gut so less is absorbed. Mix half and half with the cooled soy milk. Best if you've had kidney stones."],
+ ["Calcium-set tofu (silken tauhu)","Calcium and protein","Blend 50–100g into the cooled milk for a thicker, creamier drink. Check the label says calcium sulphate."],
+ ["Sprouted black soybean","Less phytate","Optional: after soaking, keep the beans damp 1–2 days until tiny sprouts show, then use as usual. Sprouting cuts phytate more than soaking."],
+ ["Avoid in this drink","Tea, coffee, cocoa, spinach","Tea and coffee add tannins; cocoa and spinach add a lot of oxalate. Keep them 1–2 hours apart."]];
+document.getElementById("adds").innerHTML=adds.map(m=>`<div><b>${m[0]}</b><p class="n" style="margin:2px 0 0">${m[1]}</p><p style="margin:6px 0 0">${m[2]}</p></div>`).join("");
 const steps=[
- ["Soak","Beans 8–12 hours in the fridge. Nuts and seeds overnight too, if you like.",0],
- ["Discard the soak water and rinse","This removes much of the gas-causing sugars.",0],
+ ["Soak or hot soak the beans","Cold: 8–12 hours in the fridge. Hot: boil 2–3 minutes, then cover off the heat for 1–4 hours.",0],
+ ["Discard the soak water and rinse","This removes much of the gas-causing sugars. Optional: blanch soaked black soybeans 2 minutes for a milder, less beany taste.",0],
+ ["Blanch walnuts and almonds","2 minutes in boiling water, drain, rinse. Peel the almonds if you like. Seeds go in as they are.",0],
  ["Red kidney beans: boil on the stove first","Boil hard for 10 minutes in fresh water, then drain. Don't rely on the machine alone for kidney beans. Adzuki beans: cook fully as with soybeans.",1],
  ["Load the machine","Beans, nuts and seeds with fresh water. Stay below the MAX line, because soy milk foams.",0],
  ["Run the full heated soy milk programme","Use the 30-minute cooking cycle. Never use a raw, juice or cold-blend mode for beans.",1],
